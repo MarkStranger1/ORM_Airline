@@ -1,0 +1,55 @@
+CREATE TABLE Flight (
+  `Code` INT NOT NULL AUTO_INCREMENT,
+  `Airline` VARCHAR(50) NULL,
+  `Number` VARCHAR(10) NULL,
+  `DepartureAirport` VARCHAR(50) NULL,
+  `ArrivalAirport` VARCHAR(50) NULL,
+  `DepartureTime` INT NULL,
+  `ArrivalTime` INT NULL,
+  PRIMARY KEY (`Code`));
+
+CREATE TABLE IntermediateStops (
+  `Code` INT NOT NULL AUTO_INCREMENT,
+  `Airport` VARCHAR(50) NULL,
+  PRIMARY KEY (`Code`));
+
+
+CREATE TABLE Fares (
+  `Code` INT NOT NULL AUTO_INCREMENT,
+  `Name` VARCHAR(50) NULL,
+  `Price` INT NULL,
+  PRIMARY KEY (`Code`));
+
+CREATE TABLE Fares_has_Flight (
+  `Fares_Code` INT NOT NULL,
+  `Flight_Code` INT NOT NULL,
+  PRIMARY KEY (`Fares_Code`, `Flight_Code`),
+  INDEX `fk_Fares_has_Flight_Flight1_idx` (`Flight_Code` ASC) VISIBLE,
+  INDEX `fk_Fares_has_Flight_Fares_idx` (`Fares_Code` ASC) VISIBLE,
+  CONSTRAINT `fk_Fares_has_Flight_Fares`
+    FOREIGN KEY (`Fares_Code`)
+    REFERENCES Fares (`Code`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_Fares_has_Flight_Flight1`
+    FOREIGN KEY (`Flight_Code`)
+    REFERENCES Flight (`Code`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+CREATE TABLE Flight_has_IntermediateStops (
+  `Flight_Code` INT NOT NULL,
+  `IntermediateStops_Code` INT NOT NULL,
+  PRIMARY KEY (`Flight_Code`, `IntermediateStops_Code`),
+  INDEX `fk_Flight_has_IntermediateStops_IntermediateStops1_idx` (`IntermediateStops_Code` ASC) VISIBLE,
+  INDEX `fk_Flight_has_IntermediateStops_Flight1_idx` (`Flight_Code` ASC) VISIBLE,
+  CONSTRAINT `fk_Flight_has_IntermediateStops_Flight1`
+    FOREIGN KEY (`Flight_Code`)
+    REFERENCES Flight (`Code`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_Flight_has_IntermediateStops_IntermediateStops1`
+    FOREIGN KEY (`IntermediateStops_Code`)
+    REFERENCES IntermediateStops (`Code`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
